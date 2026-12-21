@@ -8,6 +8,7 @@
   <style>
     :root {
       --bg: #050f1a;
+      --surface: #0a1929;
       --card: #0c2238;
       --accent: #22d669;
       --text: #f3f7fb;
@@ -21,222 +22,341 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
+      background: rgba(10, 25, 41, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(5, 15, 26, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 100;
       padding: 14px 16px;
     }
 
     .brand {
       text-align: center;
-      font-size: 1.5rem;
+      font-size: 26px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: 0.5px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
     }
 
     nav {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    nav a {
+    .nav-btn {
+      background: transparent;
       color: var(--text);
-      text-decoration: none;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 15px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: 0.2s ease;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    nav a:hover,
-    nav a.active {
-      background: rgba(34, 214, 105, 0.16);
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-btn.active {
+      background: rgba(34, 214, 105, 0.15);
       color: var(--accent);
+      border-color: rgba(34, 214, 105, 0.35);
     }
 
     main {
-      max-width: 820px;
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
-      display: grid;
-      gap: 20px;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero {
-      background: linear-gradient(180deg, #0b2035 0%, #071626 100%);
+      background: linear-gradient(145deg, #0c2238, #081829);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 44px 20px;
+      border-radius: 20px;
+      padding: 36px 22px;
       text-align: center;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(1.8rem, 6vw, 2.8rem);
-      font-weight: 900;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
       margin-bottom: 12px;
+      letter-spacing: 0.5px;
     }
 
     .hero p {
       color: var(--muted);
-      margin-bottom: 22px;
+      font-size: 16px;
+      margin-bottom: 24px;
     }
 
-    .btn {
-      display: inline-block;
+    .btn-primary {
       background: var(--accent);
-      color: #04150b;
-      font-weight: 800;
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 10px;
+      color: #04130a;
       border: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #28eb75;
+      transform: translateY(-1px);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
-      scroll-margin-top: 115px;
+      margin-bottom: 18px;
     }
 
     .card h2 {
       color: var(--accent);
-      font-size: 1.35rem;
-      margin-bottom: 10px;
+      font-size: 20px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .card p {
+    .card-desc {
       color: var(--muted);
-      margin-bottom: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
     }
 
-    .list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .item {
-      background: rgba(255, 255, 255, 0.04);
+    .match-item {
+      background: rgba(5, 15, 26, 0.55);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .tag {
-      font-size: 0.85rem;
+    .match-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .match-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .match-teams {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .match-league {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .match-time {
       color: var(--accent);
       font-weight: 700;
+      font-size: 15px;
       white-space: nowrap;
+      background: rgba(34, 214, 105, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .news-item {
+      background: rgba(5, 15, 26, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .news-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .news-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .news-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .league-item {
+      background: rgba(5, 15, 26, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .league-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .league-name {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .league-country {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(34, 214, 105, 0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="brand">⚽ DANA SPORT</div>
-    <nav id="nav">
-      <a href="#home" class="active">Home</a>
-      <a href="#matches">Matches</a>
-      <a href="#news">News</a>
-      <a href="#leagues">Leagues</a>
+    <div class="brand" onclick="openTab('home')">⚽ DANA SPORT</div>
+    <nav>
+      <button class="nav-btn active" data-tab="home" onclick="openTab('home')">Home</button>
+      <button class="nav-btn" data-tab="matches" onclick="openTab('matches')">Matches</button>
+      <button class="nav-btn" data-tab="news" onclick="openTab('news')">News</button>
+      <button class="nav-btn" data-tab="leagues" onclick="openTab('leagues')">Leagues</button>
     </nav>
   </header>
 
   <main>
-    <section id="home" class="hero">
-      <h1>WELCOME TO DANA SPORT</h1>
-      <p>Your football world starts here.</p>
-      <a href="#matches" class="btn">Explore Now</a>
-    </section>
+    <section id="home" class="tab-section active">
+      <div class="hero">
+        <h1>WELCOME TO DANA SPORT</h1>
+        <p>Your football world starts here.</p>
+        <button class="btn-primary" onclick="openTab('matches')">Explore Now</button>
+      </div>
 
-    <section id="matches" class="card">
-      <h2>⚽ Latest Matches</h2>
-      <p>Football match information will appear here.</p>
-      <div class="list">
-        <div class="item">
-          <span>Real Madrid vs Barcelona</span>
-          <span class="tag">22:00</span>
+      <div class="card">
+        <h2>⚽ Featured Matches</h2>
+        <p class="card-desc">Top matches to watch today.</p>
+        <div class="match-item">
+          <div class="match-info">
+            <span class="match-teams">Real Madrid vs Barcelona</span>
+            <span class="match-league">La Liga</span>
+          </div>
+          <span class="match-time">22:00</span>
         </div>
-        <div class="item">
-          <span>Arsenal vs Liverpool</span>
-          <span class="tag">19:30</span>
+        <div class="match-item">
+          <div class="match-info">
+            <span class="match-teams">Arsenal vs Liverpool</span>
+            <span class="match-league">Premier League</span>
+          </div>
+          <span class="match-time">19:30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📰 Latest News</h2>
+        <p class="card-desc">Quick football updates.</p>
+        <div class="news-item">
+          <div class="news-title">Champions League knockout draw preview</div>
+          <div class="news-meta">Updated today</div>
         </div>
       </div>
     </section>
 
-    <section id="news" class="card">
-      <h2>📰 Football News</h2>
-      <p>Latest football news and updates.</p>
-      <div class="list">
-        <div class="item">
-          <span>Champions League knockout draw preview</span>
-          <span class="tag">New</span>
+    <section id="matches" class="tab-section">
+      <div class="card">
+        <h2>⚽ Today's Matches</h2>
+        <p class="card-desc">Full match schedule and kick-off times.</p>
+        <div class="match-item">
+          <div class="match-info">
+            <span class="match-teams">Real Madrid vs Barcelona</span>
+            <span class="match-league">La Liga</span>
+          </div>
+          <span class="match-time">22:00</span>
         </div>
-        <div class="item">
-          <span>Transfer window rumors and top targets</span>
-          <span class="tag">Trending</span>
+        <div class="match-item">
+          <div class="match-info">
+            <span class="match-teams">Arsenal vs Liverpool</span>
+            <span class="match-league">Premier League</span>
+          </div>
+          <span class="match-time">19:30</span>
+        </div>
+        <div class="match-item">
+          <div class="match-info">
+            <span class="match-teams">AC Milan vs Inter Milan</span>
+            <span class="match-league">Serie A</span>
+          </div>
+          <span class="match-time">21:45</span>
+        </div>
+        <div class="match-item">
+          <div class="match-info">
+            <span class="match-teams">Bayern Munich vs Dortmund</span>
+            <span class="match-league">Bundesliga</span>
+          </div>
+          <span class="match-time">20:30</span>
         </div>
       </div>
     </section>
 
-    <section id="leagues" class="card">
-      <h2>🏆 Leagues</h2>
-      <p>Follow standings and fixtures across top competitions.</p>
-      <div class="list">
-        <div class="item">
-          <span>Premier League</span>
-          <span class="tag">England</span>
-        </div>
-        <div class="item">
-          <span>La Liga</span>
-          <span class="tag">Spain</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const links = document.querySelectorAll('#nav a');
-    const sections = document.querySelectorAll('section[id]');
-
-    function setActiveLink() {
-      const scrollPos = window.scrollY + 140;
-      sections.forEach((sec) => {
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight;
-        const id = sec.getAttribute('id');
-        if (scrollPos >= top && scrollPos < top + height) {
-          links.forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-          });
-        }
-      });
-    }
-
-    window.addEventListener('scroll', setActiveLink);
-  </script>
-</body>
-</html>
+    <section id="news" class="tab-section">
+      <div class="card">
